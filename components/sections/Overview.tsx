@@ -61,7 +61,7 @@ export default function Overview() {
                 Engineer working across embedded systems, robotics, and full-stack products.
               </p>
               <p style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "#555", lineHeight: 1.7, marginBottom: 28 }}>
-                If you&apos;re looking for someone who can build end-to-end — from hardware to UI — get in touch to discuss.
+                If you&apos;re looking for someone who can build end-to-end, from hardware to UI, get in touch to discuss.
               </p>
               <a
                 href="mailto:shraavanitople@gmail.com"
@@ -113,7 +113,7 @@ export default function Overview() {
               </div>
               <div>
                 <p style={{ fontFamily: "var(--font-body)", fontSize: 14, fontWeight: 500, color: "#ffffff" }}>Shraavani Tople</p>
-                <p style={{ fontFamily: "var(--font-body)", fontSize: 12, color: "#555" }}>M.Tech — Electronics & Telecom, VJTI Mumbai</p>
+                <p style={{ fontFamily: "var(--font-body)", fontSize: 12, color: "#555" }}>M.Tech Electronics & Telecom, VJTI Mumbai</p>
               </div>
             </div>
           </div>

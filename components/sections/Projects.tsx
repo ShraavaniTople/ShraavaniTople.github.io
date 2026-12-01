@@ -19,12 +19,12 @@ const featured = [
     hook: "ROS2 autonomous trajectory tracking with C2-continuous splines. 91.9% accuracy.",
     tags: ["ROS2", "C++", "Gazebo", "TurtleBot3"],
     github: null as string | null, live: null as string | null,
-    accent: "#00B4D8",
-    grad: "linear-gradient(135deg, #0E7490 0%, #0284C7 50%, #00B4D8 100%)",
+    accent: "#64748B",
+    grad: "linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #475569 100%)",
   },
   {
     num: "03", cat: "Robotics / Computer Vision", name: "StrikeBot",
-    hook: "Autonomous marble robot — real-time OpenCV at 15 FPS on Raspberry Pi. 92% accuracy.",
+    hook: "Autonomous marble robot with real-time OpenCV at 15 FPS on Raspberry Pi. 92% accuracy.",
     tags: ["Python", "OpenCV", "Raspberry Pi", "IK"],
     github: "https://github.com/ShraavaniTople/StrikeBot-Autonomous-Marble-Playing-Robot",
     live: null as string | null,
@@ -63,10 +63,10 @@ const featured = [
 const smallProjects = [
   { name: "WowDrobe", desc: "Android wardrobe management with outfit suggestions.", tags: ["Kotlin", "Android", "Firebase"], cat: "Mobile", github: "https://github.com/ShraavaniTople/Wow-Drobe", live: null as string | null },
   { name: "MedSegTumor", desc: "Brain tumor segmentation from MRI using U-Net.", tags: ["Python", "TensorFlow", "U-Net"], cat: "ML / CV", github: "https://github.com/ShraavaniTople/MedSegTumor-Deep-Learning-for-Medical-Image-Segmentation", live: null as string | null },
-  { name: "IPMV — YOLO", desc: "Real-time object detection in a single forward pass.", tags: ["Python", "YOLO", "OpenCV"], cat: "ML / CV", github: "https://github.com/ShraavaniTople/IPMV", live: null as string | null },
+  { name: "IPMV: YOLO", desc: "Real-time object detection in a single forward pass.", tags: ["Python", "YOLO", "OpenCV"], cat: "ML / CV", github: "https://github.com/ShraavaniTople/IPMV", live: null as string | null },
   { name: "CropDoctor", desc: "CNN crop disease detection for early agricultural diagnosis.", tags: ["Python", "CNN", "TensorFlow"], cat: "ML / CV", github: "https://github.com/ShraavaniTople/CropDoctor---Crop-Disease-Detection", live: null as string | null },
   { name: "DataStructureBooks", desc: "Curated DSA resource library. 31 stars, used across India.", tags: ["Open Source"], cat: "Community", github: "https://github.com/ShraavaniTople/DataStructureBooks", live: null as string | null },
-  { name: "Miles of Memories", desc: "Cinematic friendship universe — 16 animated sections.", tags: ["JavaScript", "Canvas", "CSS"], cat: "Creative", github: "https://github.com/ShraavaniTople/Miles-of-Memories", live: null as string | null },
+  { name: "Miles of Memories", desc: "Cinematic friendship universe with 16 animated sections.", tags: ["JavaScript", "Canvas", "CSS"], cat: "Creative", github: "https://github.com/ShraavaniTople/Miles-of-Memories", live: null as string | null },
   { name: "Hand Gesture Recognition", desc: "Real-time gesture detection via MediaPipe + CNN.", tags: ["Python", "MediaPipe", "TensorFlow"], cat: "ML / CV", github: "https://github.com/ShraavaniTople/Hand-Gesture-Recognition", live: null as string | null },
   { name: "Indian Sign Language", desc: "Real-time ISL recognition using hand landmarks + CNN.", tags: ["OpenCV", "TensorFlow", "MediaPipe"], cat: "ML / CV", github: null as string | null, live: null as string | null },
   { name: "16-bit Division", desc: "FPGA hardware divider via non-restoring algorithm.", tags: ["VHDL", "FPGA"], cat: "Hardware", github: null as string | null, live: null as string | null },
@@ -77,7 +77,7 @@ const smallProjects = [
 ];
 
 const catColors: Record<string, string> = {
-  "Web": "#00B4D8", "Mobile": "#A78BFA", "ML / CV": "#34D399",
+  "Web": "#f97066", "Mobile": "#A78BFA", "ML / CV": "#34D399",
   "Hardware": "#F59E0B", "Creative": "#F472B6", "Community": "#FBBF24",
   "Product": "#F97316", "AI Tools": "#818CF8",
 };
@@ -226,7 +226,7 @@ export default function Projects() {
             style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 32 }}
           >
             <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.05)" }} />
-            <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 9, color: "#2A2A3A", letterSpacing: "0.16em", textTransform: "uppercase", whiteSpace: "nowrap" }}>Archive — {smallProjects.length} more projects</p>
+            <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 9, color: "#2A2A3A", letterSpacing: "0.16em", textTransform: "uppercase", whiteSpace: "nowrap" }}>Archive · {smallProjects.length} more projects</p>
             <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.05)" }} />
           </motion.div>
 
@@ -286,7 +286,7 @@ export default function Projects() {
           >
             <a href="https://github.com/ShraavaniTople" target="_blank" rel="noopener noreferrer"
               style={{ display: "inline-flex", alignItems: "center", gap: 7, fontFamily: "var(--font-mono, monospace)", fontSize: 10, color: "#2A2A3A", textDecoration: "none", transition: "color 0.15s", letterSpacing: "0.1em", textTransform: "uppercase" }}
-              onMouseEnter={e => (e.currentTarget.style.color = "#00B4D8")}
+              onMouseEnter={e => (e.currentTarget.style.color = "#f97066")}
               onMouseLeave={e => (e.currentTarget.style.color = "#2A2A3A")}
             >
               <Github size={12} /> View all on GitHub →
