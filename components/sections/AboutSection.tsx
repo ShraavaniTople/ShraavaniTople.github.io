@@ -3,10 +3,10 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
 const facts = [
-  { label: "Education", value: "M.Tech VJTI Mumbai", sub: "Electronics & Telecom" },
-  { label: "Focus", value: "Robotics + Full-Stack", sub: "Research & Product" },
-  { label: "Discipline", value: "Black Belt", sub: "Martial Arts" },
-  { label: "Community", value: "WTM Ambassador", sub: "Google · 2025" },
+  { label: "Education", value: "M.Tech — Electronics & Telecom", detail: "VJTI Mumbai" },
+  { label: "Background", value: "Hardware + Software", detail: "Embedded · Full-Stack · ML" },
+  { label: "Discipline", value: "Black Belt", detail: "Martial Arts" },
+  { label: "Community", value: "WTM Ambassador", detail: "Google · 2025" },
 ];
 
 const certs = [
@@ -18,73 +18,50 @@ const certs = [
 export default function AboutSection() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.1 });
+  const a = (d = 0) => ({
+    initial: { opacity: 0, y: 12 },
+    animate: inView ? { opacity: 1, y: 0 } : {},
+    transition: { duration: 0.5, delay: d, ease: [0.16, 1, 0.3, 1] as const },
+  });
 
   return (
-    <section id="about" ref={ref} style={{
-      borderTop: "1px solid rgba(255,255,255,0.06)",
-      padding: "56px 0",
-    }}>
+    <section className="section" id="about" ref={ref}>
       <div className="container">
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start" }} className="about-compact-grid">
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "start" }} className="about-grid">
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5 }}
-              style={{ display: "flex", alignItems: "baseline", gap: 14, marginBottom: 24 }}
-            >
+            <motion.div {...a(0)} style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 48 }}>
               <span className="section-num">01</span>
-              <h2 style={{
-                fontFamily: "var(--font-display, sans-serif)",
-                fontSize: "clamp(20px, 3vw, 32px)", fontWeight: 700,
-                letterSpacing: "-0.03em", color: "#F0EEFF",
-              }}>About</h2>
+              <h2 className="section-heading" style={{ fontSize: "clamp(32px,5vw,56px)" }}>About</h2>
             </motion.div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1 }}>
               {facts.map((f, i) => (
-                <motion.div key={f.label}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.45, delay: 0.07 + i * 0.07 }}
-                  style={{
-                    padding: "16px 14px",
-                    background: "rgba(10,10,14,0.6)",
-                    border: "1px solid rgba(255,255,255,0.05)",
-                    borderRadius: 6,
-                  }}
+                <motion.div key={f.label} {...a(0.06 + i * 0.06)}
+                  style={{ padding: "20px 0", borderTop: "1px solid rgba(255,255,255,0.06)" }}
                 >
-                  <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 9, color: "#2A3240", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 6 }}>{f.label}</p>
-                  <p style={{ fontFamily: "var(--font-display, sans-serif)", fontSize: 14, fontWeight: 700, color: "#F0EEFF", marginBottom: 2 }}>{f.value}</p>
-                  <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 10, color: "#555566" }}>{f.sub}</p>
+                  <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 9, color: "#333333", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 8 }}>{f.label}</p>
+                  <p style={{ fontFamily: "var(--font-display, sans-serif)", fontSize: 14, fontWeight: 700, color: "#EDEDED", marginBottom: 3, lineHeight: 1.3 }}>{f.value}</p>
+                  <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 10, color: "#555555" }}>{f.detail}</p>
                 </motion.div>
               ))}
             </div>
           </div>
 
-          <div style={{ paddingTop: 56 }}>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={inView ? { opacity: 1 } : {}}
-              transition={{ duration: 0.5, delay: 0.08 }}
-              style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 9, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#2A3240", marginBottom: 18 }}
-            >
+          <div>
+            <motion.p {...a(0.08)} style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 9, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#333333", marginBottom: 28, marginTop: "calc(clamp(32px,5vw,56px) + 48px + 2px)" }}>
               Certifications
             </motion.p>
             {certs.map((c, i) => (
-              <motion.div key={c.name}
-                initial={{ opacity: 0, x: 12 }}
-                animate={inView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.45, delay: 0.14 + i * 0.08 }}
-                style={{ borderLeft: `2px solid ${c.color}`, paddingLeft: 14, marginBottom: 18 }}
+              <motion.div key={c.name} {...a(0.14 + i * 0.08)}
+                style={{ borderLeft: `2px solid ${c.color}`, paddingLeft: 16, marginBottom: 24 }}
               >
-                <p style={{ fontSize: 12, fontWeight: 600, color: "#F0EEFF", lineHeight: 1.4, marginBottom: 3, fontFamily: "var(--font-body, sans-serif)" }}>{c.name}</p>
+                <p style={{ fontSize: 13, fontWeight: 600, color: "#EDEDED", lineHeight: 1.45, marginBottom: 4, fontFamily: "var(--font-body, sans-serif)" }}>{c.name}</p>
                 <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 9, fontWeight: 700, color: c.color, letterSpacing: "0.06em" }}>{c.issuer}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </div>
-      <style>{`@media(max-width:640px){.about-compact-grid{grid-template-columns:1fr!important;}}`}</style>
+      <style>{`@media(max-width:768px){.about-grid{grid-template-columns:1fr!important;gap:48px!important;}}`}</style>
     </section>
   );
 }
