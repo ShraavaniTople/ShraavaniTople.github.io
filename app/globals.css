@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --bg: #080808;
-  --bg-2: #0E0E0E;
-  --card: #111111;
-  --border: rgba(255,255,255,0.08);
+  --bg: #0C0C10;
+  --bg-2: #111118;
+  --card: #141420;
+  --border: rgba(255,255,255,0.07);
   --text-1: #F0EEFF;
-  --text-2: #888899;
-  --text-3: #444455;
+  --text-2: #666677;
+  --text-3: #333344;
   --accent: #00B4D8;
 }
 
