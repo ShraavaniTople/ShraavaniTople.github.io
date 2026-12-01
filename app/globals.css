@@ -10,6 +10,9 @@
   --text-2: #666666;
   --text-3: #333333;
   --border: rgba(255,255,255,0.08);
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: 'Space Mono', monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
