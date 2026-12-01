@@ -4,12 +4,12 @@
 
 :root {
   --bg: #111111;
-  --bg-2: #161616;
-  --accent: #00B4D8;
-  --text-1: #EDEDED;
-  --text-2: #666666;
-  --text-3: #333333;
-  --border: rgba(255,255,255,0.08);
+  --bg-2: #1c1c1c;
+  --accent: #f97066;
+  --text-1: #ffffff;
+  --text-2: #777777;
+  --text-3: #444444;
+  --border: rgba(255,255,255,0.07);
   --font-display: 'Space Grotesk Variable', 'Space Grotesk', sans-serif;
   --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --font-mono: 'Space Mono', monospace;
@@ -29,12 +29,9 @@ body {
   font-family: var(--font-body), system-ui, sans-serif;
   overflow-x: hidden;
   line-height: 1.6;
-  cursor: none;
 }
 
-a, button { cursor: none; }
-
-::selection { background: rgba(0,180,216,0.2); color: #EDEDED; }
+::selection { background: rgba(249,112,102,0.25); color: #ffffff; }
 
 ::-webkit-scrollbar { width: 2px; }
 ::-webkit-scrollbar-track { background: transparent; }
