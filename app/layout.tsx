@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Space_Grotesk, Inter, Space_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
-import MeshBackground from "@/components/effects/MeshBackground";
 import ScrollProgress from "@/components/effects/ScrollProgress";
 import CustomCursor from "@/components/effects/CustomCursor";
 
@@ -39,8 +38,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <CustomCursor />
         <ScrollProgress />
-        <MeshBackground />
-        <div className="noise" aria-hidden="true" />
         <Navbar />
         <main style={{ position: "relative", zIndex: 1 }}>{children}</main>
       </body>
