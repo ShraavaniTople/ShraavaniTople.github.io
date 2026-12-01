@@ -54,11 +54,20 @@ const featured = [
     github: "https://github.com/ShraavaniTople/grasp-x",
     live: null as string | null, accent: "#34D399",
   },
+  {
+    num: "06", cat: "Web / Event Platform", name: "The Great Product Festival",
+    hook: "Full conference website for India's premier product management festival — 2026 edition.",
+    approach: "End-to-end conference platform with speaker profiles, session schedule, ticket registration, and event information. TypeScript and React, deployed on a custom domain.",
+    metric: "Live", metricLabel: "thegreatproductfestival.com",
+    metricB: "TypeScript", metricBLabel: "full-stack",
+    tags: ["TypeScript", "React", "Vercel"],
+    github: "https://github.com/ShraavaniTople/gpf-website",
+    live: "https://www.thegreatproductfestival.com", accent: "#818CF8",
+  },
 ];
 
 const smallProjects = [
-  { name: "GPF Website", desc: "Conference website for The Great Product Fest 2026.", tags: ["TypeScript", "React", "Vercel"], cat: "Web", github: "https://github.com/ShraavaniTople/gpf-website", live: "https://gpf-website.vercel.app" },
-  { name: "WowDrobe", desc: "Android fashion app — wardrobe management, outfit suggestions, sharing.", tags: ["Kotlin", "Android", "Firebase"], cat: "Mobile", github: "https://github.com/ShraavaniTople/Wow-Drobe", live: null as string | null },
+{ name: "WowDrobe", desc: "Android fashion app — wardrobe management, outfit suggestions, sharing.", tags: ["Kotlin", "Android", "Firebase"], cat: "Mobile", github: "https://github.com/ShraavaniTople/Wow-Drobe", live: null as string | null },
   { name: "MedSegTumor", desc: "Deep learning pipeline for brain tumor segmentation from MRI scans using U-Net.", tags: ["Python", "TensorFlow", "U-Net"], cat: "ML / CV", github: "https://github.com/ShraavaniTople/MedSegTumor-Deep-Learning-for-Medical-Image-Segmentation", live: null as string | null },
   { name: "IPMV — YOLO", desc: "Real-time object detection using YOLO. Grid prediction and bounding boxes in a single forward pass.", tags: ["Python", "YOLO", "OpenCV"], cat: "ML / CV", github: "https://github.com/ShraavaniTople/IPMV", live: null as string | null },
   { name: "CropDoctor", desc: "Crop disease detection using CNN-based image classification for early agricultural diagnosis.", tags: ["Python", "CNN", "TensorFlow"], cat: "ML / CV", github: "https://github.com/ShraavaniTople/CropDoctor---Crop-Disease-Detection", live: null as string | null },
