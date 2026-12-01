@@ -1,6 +1,5 @@
 "use client";
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, ArrowRight } from "lucide-react";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -36,49 +35,6 @@ function CharReveal({ text, startDelay = 0 }: { text: string; startDelay?: numbe
   );
 }
 
-function MagBtn({ children, onClick, primary }: { children: React.ReactNode; onClick?: () => void; primary?: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 280, damping: 24 });
-  const sy = useSpring(y, { stiffness: 280, damping: 24 });
-  const onMove = (e: React.MouseEvent) => {
-    if (!ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    x.set((e.clientX - r.left - r.width / 2) * 0.26);
-    y.set((e.clientY - r.top - r.height / 2) * 0.26);
-  };
-  const onLeave = () => { x.set(0); y.set(0); };
-  return (
-    <motion.div ref={ref} style={{ x: sx, y: sy, display: "inline-block" }} onMouseMove={onMove} onMouseLeave={onLeave}>
-      <button
-        onClick={onClick}
-        style={{
-          display: "inline-flex", alignItems: "center", gap: 8,
-          border: primary ? "none" : "1px solid rgba(255,255,255,0.14)",
-          borderRadius: 4, padding: "13px 24px",
-          fontSize: 11, fontWeight: 700, cursor: "none",
-          fontFamily: "var(--font-mono, monospace)",
-          letterSpacing: "0.08em", textTransform: "uppercase",
-          background: primary ? "#00B4D8" : "transparent",
-          color: primary ? "#111111" : "rgba(237,237,237,0.55)",
-          transition: "opacity 0.15s, border-color 0.15s, color 0.15s",
-        }}
-        onMouseEnter={e => {
-          if (primary) e.currentTarget.style.opacity = "0.85";
-          else { e.currentTarget.style.borderColor = "rgba(0,180,216,0.5)"; e.currentTarget.style.color = "#00B4D8"; }
-        }}
-        onMouseLeave={e => {
-          e.currentTarget.style.opacity = "1";
-          if (!primary) { e.currentTarget.style.borderColor = "rgba(255,255,255,0.14)"; e.currentTarget.style.color = "rgba(237,237,237,0.55)"; }
-        }}
-      >
-        {children}
-      </button>
-    </motion.div>
-  );
-}
-
 export default function Hero() {
   return (
     <section style={{
@@ -89,13 +45,12 @@ export default function Hero() {
       position: "relative",
       overflow: "hidden",
     }}>
-      {/* Main content — full width, text only */}
       <div style={{
         display: "flex",
         flexDirection: "column",
         justifyContent: "flex-end",
         padding: "120px clamp(24px, 5vw, 72px) 56px",
-        maxWidth: 1200,
+        maxWidth: 1296,
         margin: "0 auto",
         width: "100%",
       }}>
@@ -110,7 +65,7 @@ export default function Hero() {
           {["Mumbai, India", "M.Tech VJTI"].map((item, i) => (
             <span key={item} style={{ display: "flex", alignItems: "center", gap: 14 }}>
               {i > 0 && <span style={{ display: "inline-block", width: 1, height: 10, background: "rgba(255,255,255,0.1)", margin: "0 14px" }} />}
-              <span style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 10, color: "#333333", letterSpacing: "0.14em", textTransform: "uppercase" }}>{item}</span>
+              <span style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 10, color: "#444", letterSpacing: "0.14em", textTransform: "uppercase" }}>{item}</span>
             </span>
           ))}
           <span style={{ display: "inline-block", width: 1, height: 10, background: "rgba(255,255,255,0.1)", margin: "0 14px" }} />
@@ -120,19 +75,19 @@ export default function Hero() {
               transition={{ duration: 2.2, repeat: Infinity }}
               style={{ width: 5, height: 5, borderRadius: "50%", background: "#22C55E", display: "block" }}
             />
-            <span style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 10, color: "#22C55E55", letterSpacing: "0.1em", textTransform: "uppercase" }}>Open to work</span>
+            <span style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 10, color: "rgba(34,197,94,0.5)", letterSpacing: "0.1em", textTransform: "uppercase" }}>Open to work</span>
           </span>
         </motion.div>
 
         {/* Name */}
         <div style={{ marginBottom: 24 }}>
           <h1 style={{ margin: 0 }}>
-            <div style={{ fontFamily: "var(--font-display, sans-serif)", fontSize: "clamp(64px, 10vw, 160px)", fontWeight: 700, lineHeight: 0.88, letterSpacing: "-0.04em", color: "#EDEDED" }}>
+            <div style={{ fontFamily: "var(--font-display, sans-serif)", fontSize: "clamp(64px, 10vw, 160px)", fontWeight: 700, lineHeight: 0.88, letterSpacing: "-0.04em", color: "#ffffff" }}>
               <CharReveal text="Shraavani" startDelay={0.14} />
             </div>
-            <div style={{ fontFamily: "var(--font-display, sans-serif)", fontSize: "clamp(64px, 10vw, 160px)", fontWeight: 700, lineHeight: 0.88, letterSpacing: "-0.04em", color: "#EDEDED" }}>
+            <div style={{ fontFamily: "var(--font-display, sans-serif)", fontSize: "clamp(64px, 10vw, 160px)", fontWeight: 700, lineHeight: 0.88, letterSpacing: "-0.04em", color: "#ffffff" }}>
               <CharReveal text="Tople" startDelay={0.44} />
-              <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.72, duration: 0.3 }} style={{ color: "#00B4D8", display: "inline-block" }}>.</motion.span>
+              <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.72, duration: 0.3 }} style={{ color: "#f97066", display: "inline-block" }}>.</motion.span>
             </div>
           </h1>
         </div>
@@ -142,7 +97,7 @@ export default function Hero() {
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 0.9, delay: 0.85, ease }}
-          style={{ height: 1, background: "rgba(255,255,255,0.08)", transformOrigin: "left", marginBottom: 28 }}
+          style={{ height: 1, background: "rgba(255,255,255,0.07)", transformOrigin: "left", marginBottom: 28 }}
         />
 
         {/* Tagline + CTAs */}
@@ -150,18 +105,43 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.9, ease }}
+          style={{ display: "flex", alignItems: "center", gap: 32, flexWrap: "wrap" }}
         >
-          <p style={{ fontFamily: "var(--font-body, sans-serif)", fontSize: 15, color: "rgba(237,237,237,0.4)", lineHeight: 1.75, marginBottom: 28, maxWidth: 480 }}>
+          <p style={{ fontFamily: "var(--font-body, sans-serif)", fontSize: 15, color: "rgba(255,255,255,0.35)", lineHeight: 1.75, maxWidth: 400, margin: 0 }}>
             Engineer, developer, builder. Working across hardware and software —
             from embedded systems to full-stack products that ship.
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-            <MagBtn primary onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}>
-              View work <ArrowRight size={12} />
-            </MagBtn>
-            <MagBtn onClick={() => window.location.href = "mailto:shraavanitople@gmail.com"}>
+            <a
+              href="#projects"
+              onClick={e => { e.preventDefault(); document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" }); }}
+              style={{
+                display: "inline-flex", alignItems: "center", gap: 8,
+                background: "#ffffff", color: "#111111",
+                borderRadius: 999, padding: "12px 24px",
+                fontSize: 13, fontWeight: 600, textDecoration: "none",
+                transition: "opacity 0.15s",
+              }}
+              onMouseEnter={e => (e.currentTarget.style.opacity = "0.85")}
+              onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
+            >
+              View work <ArrowRight size={14} />
+            </a>
+            <a
+              href="mailto:shraavanitople@gmail.com"
+              style={{
+                display: "inline-flex", alignItems: "center", gap: 8,
+                border: "1px solid rgba(255,255,255,0.14)",
+                borderRadius: 999, padding: "12px 24px",
+                fontSize: 13, fontWeight: 500, textDecoration: "none",
+                color: "rgba(255,255,255,0.5)",
+                transition: "border-color 0.15s, color 0.15s",
+              }}
+              onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(249,112,102,0.5)"; e.currentTarget.style.color = "#f97066"; }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.14)"; e.currentTarget.style.color = "rgba(255,255,255,0.5)"; }}
+            >
               Say hello
-            </MagBtn>
+            </a>
           </div>
         </motion.div>
 
@@ -177,7 +157,7 @@ export default function Hero() {
               target={href.startsWith("mailto") ? undefined : "_blank"}
               rel="noopener noreferrer"
               style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 500, color: "rgba(255,255,255,0.18)", textDecoration: "none", transition: "color 0.15s", fontFamily: "var(--font-body, sans-serif)" }}
-              onMouseEnter={e => (e.currentTarget.style.color = "#00B4D8")}
+              onMouseEnter={e => (e.currentTarget.style.color = "#f97066")}
               onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.18)")}
             >
               <Icon size={14} /> {label}
@@ -186,7 +166,7 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Marquee — full width */}
+      {/* Marquee */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -206,7 +186,7 @@ export default function Hero() {
           {[...MARQUEE, ...MARQUEE].map((k, i) => (
             <span key={i} style={{
               fontFamily: "var(--font-mono, monospace)",
-              fontSize: 9, color: "rgba(0,180,216,0.2)",
+              fontSize: 9, color: "rgba(249,112,102,0.2)",
               letterSpacing: "0.18em", textTransform: "uppercase",
               padding: "0 28px", whiteSpace: "nowrap",
             }}>
