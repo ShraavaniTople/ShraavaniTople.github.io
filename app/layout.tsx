@@ -3,6 +3,8 @@ import { Space_Grotesk, Inter, Space_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import MeshBackground from "@/components/effects/MeshBackground";
+import ScrollProgress from "@/components/effects/ScrollProgress";
+import CustomCursor from "@/components/effects/CustomCursor";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -26,8 +28,8 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shraavani Tople — Robotics & Electronics Engineer",
-  description: "M.Tech Electronics & Telecommunication at VJTI Mumbai. Building real systems in robotics, control, and embedded intelligence.",
+  title: "Shraavani Tople — Robotics & Software Engineer",
+  description: "M.Tech Electronics & Telecommunication at VJTI Mumbai. Building autonomous systems, full-stack products, and open-source tools.",
   twitter: { card: "summary_large_image", creator: "@shraavani___" },
 };
 
@@ -35,7 +37,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} ${spaceMono.variable}`}>
       <body>
+        <CustomCursor />
+        <ScrollProgress />
         <MeshBackground />
+        <div className="noise" aria-hidden="true" />
         <Navbar />
         <main style={{ position: "relative", zIndex: 1 }}>{children}</main>
       </body>
