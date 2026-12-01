@@ -33,7 +33,7 @@ export default function AboutSection() {
             marginBottom: 32,
           }}
         >
-          I build systems that work across hardware and software — from real-time embedded controllers and robotic navigation to full-stack AI products.
+          I build systems that work across hardware and software. From real-time embedded controllers and robotic navigation to full-stack AI products.
         </motion.p>
 
         <motion.p
@@ -48,7 +48,7 @@ export default function AboutSection() {
             color: "#2e2e2e",
           }}
         >
-          Whether it&apos;s a ROS2 navigation stack, a computer vision pipeline, or a React dashboard — I design and develop with a focus on accuracy, performance, and reliability.
+          Whether it&apos;s a ROS2 navigation stack, a computer vision pipeline, or a React dashboard, I design and develop with a focus on accuracy, performance, and reliability.
         </motion.p>
       </div>
     </section>

@@ -108,7 +108,7 @@ export default function Hero() {
           style={{ display: "flex", alignItems: "center", gap: 32, flexWrap: "wrap" }}
         >
           <p style={{ fontFamily: "var(--font-body, sans-serif)", fontSize: 15, color: "rgba(255,255,255,0.35)", lineHeight: 1.75, maxWidth: 400, margin: 0 }}>
-            Engineer, developer, builder. Working across hardware and software —
+            Engineer, developer, builder. Across hardware and software,
             from embedded systems to full-stack products that ship.
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>

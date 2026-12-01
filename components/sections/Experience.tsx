@@ -99,15 +99,15 @@ export default function Experience() {
                 style={{ display: "flex", alignItems: "flex-start", gap: 0 }}
               >
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-                  <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#00B4D8", boxShadow: "0 0 8px rgba(0,180,216,0.5)", marginBottom: 10, flexShrink: 0 }} />
+                  <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#f97066", boxShadow: "0 0 8px rgba(249,112,102,0.5)", marginBottom: 10, flexShrink: 0 }} />
                   <div>
-                    <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 10, fontWeight: 700, color: "#00B4D8", marginBottom: 3, whiteSpace: "nowrap" }}>{c.year}</p>
+                    <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 10, fontWeight: 700, color: "#f97066", marginBottom: 3, whiteSpace: "nowrap" }}>{c.year}</p>
                     <p style={{ fontFamily: "var(--font-body, sans-serif)", fontSize: 12, fontWeight: 700, color: "#F0EEFF", marginBottom: 2, whiteSpace: "nowrap" }}>{c.label}</p>
                     <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 9, color: "#444455", whiteSpace: "nowrap" }}>{c.detail}</p>
                   </div>
                 </div>
                 {i < chapters.length - 1 && (
-                  <div style={{ width: 48, height: 1, background: "linear-gradient(90deg, rgba(0,180,216,0.3), rgba(0,180,216,0.08))", marginTop: 3, flexShrink: 0 }} />
+                  <div style={{ width: 48, height: 1, background: "linear-gradient(90deg, rgba(249,112,102,0.3), rgba(249,112,102,0.08))", marginTop: 3, flexShrink: 0 }} />
                 )}
               </motion.div>
             ))}
@@ -119,7 +119,7 @@ export default function Experience() {
           {/* Vertical line */}
           <div style={{
             position: "absolute", left: 0, top: 8, bottom: 8, width: 1,
-            background: "linear-gradient(to bottom, rgba(0,180,216,0.4), rgba(0,180,216,0.05))",
+            background: "linear-gradient(to bottom, rgba(249,112,102,0.4), rgba(249,112,102,0.05))",
           }} />
 
           {jobs.map((job, i) => (
@@ -133,8 +133,8 @@ export default function Experience() {
               <div style={{
                 position: "absolute", left: -4, top: 6,
                 width: 9, height: 9, borderRadius: "50%",
-                background: "#00B4D8",
-                boxShadow: "0 0 10px rgba(0,180,216,0.7), 0 0 20px rgba(0,180,216,0.3)",
+                background: "#f97066",
+                boxShadow: "0 0 10px rgba(249,112,102,0.7), 0 0 20px rgba(249,112,102,0.3)",
               }} />
 
               <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: 40, alignItems: "start" }} className="work-inner">
@@ -146,7 +146,7 @@ export default function Experience() {
                   }}>{job.co}</p>
                   <p style={{
                     fontFamily: "var(--font-mono, monospace)",
-                    fontSize: 10, color: "#00B4D8",
+                    fontSize: 10, color: "#f97066",
                     fontWeight: 700, letterSpacing: "0.08em",
                     textTransform: "uppercase", marginBottom: 6,
                   }}>{job.role}</p>
@@ -166,7 +166,7 @@ export default function Experience() {
                         <span style={{
                           position: "absolute", left: 0, top: 9,
                           width: 4, height: 4, borderRadius: "50%",
-                          background: "rgba(0,180,216,0.45)",
+                          background: "rgba(249,112,102,0.45)",
                           display: "inline-block",
                         }} />
                         {b}
@@ -205,7 +205,7 @@ export default function Experience() {
                 transition={{ duration: 0.5, delay: 0.44 + i * 0.1 }}
                 style={{
                   padding: "22px 20px",
-                  borderTop: "2px solid rgba(0,180,216,0.25)",
+                  borderTop: "2px solid rgba(249,112,102,0.25)",
                   background: "rgba(10,10,12,0.75)",
                   backdropFilter: "blur(8px)",
                   WebkitBackdropFilter: "blur(8px)",
@@ -215,7 +215,7 @@ export default function Experience() {
               >
                 <div style={{
                   position: "absolute", top: -1, left: 0, right: 0, height: 2,
-                  background: "linear-gradient(90deg, #00B4D8, transparent 70%)",
+                  background: "linear-gradient(90deg, #f97066, transparent 70%)",
                 }} />
                 <p style={{
                   fontFamily: "var(--font-display, sans-serif)",
@@ -224,7 +224,7 @@ export default function Experience() {
                 }}>{e.degree}</p>
                 <p style={{
                   fontFamily: "var(--font-mono, monospace)",
-                  fontSize: 11, color: "#00B4D8", marginBottom: 4,
+                  fontSize: 11, color: "#f97066", marginBottom: 4,
                 }}>{e.school}</p>
                 <p style={{
                   fontFamily: "var(--font-mono, monospace)",
