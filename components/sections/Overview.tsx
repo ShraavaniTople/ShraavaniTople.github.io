@@ -1,26 +1,9 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-function LiveClock() {
-  const [now, setNow] = useState<Date | null>(null);
-  useEffect(() => {
-    setNow(new Date());
-    const t = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(t);
-  }, []);
-  if (!now) return null;
-  const dateStr = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
-  const timeStr = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-  return (
-    <div>
-      <p style={{ fontFamily: "var(--font-body)", fontSize: 12, color: "#555", marginBottom: 4 }}>{dateStr}</p>
-      <p style={{ fontFamily: "var(--font-display)", fontSize: 32, fontWeight: 600, color: "#ffffff", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.03em" }}>{timeStr}</p>
-    </div>
-  );
-}
 
 const techLeft = ["ROS2", "C++", "OpenCV", "Gazebo", "Raspberry Pi", "FPGA", "MATLAB"];
 const techRight = ["PyTorch", "React", "TypeScript", "FastAPI", "Node.js", "Python"];
@@ -83,7 +66,6 @@ export default function Overview() {
                 Say hello
               </a>
             </div>
-            <LiveClock />
           </div>
 
           {/* Center card — big achievement statement */}

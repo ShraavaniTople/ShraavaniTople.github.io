@@ -17,7 +17,7 @@ const roles = [
   { role: "Faculty Trainer", org: "Atlas SkillTech University", desc: "Delivered AI and design thinking training for faculty staff." },
   { role: "Python Mentor", org: "Symbiosis International University", desc: "Ran programming bootcamps for early-stage developers." },
   { role: "Community Volunteer", org: "Google Developer Groups", desc: "Event support and community building for GDG Mumbai." },
-  { role: "Black Belt", org: "Martial Arts", desc: "Discipline, precision under pressure, and composure in failure." },
+  { role: "Host", org: "DevCon Builders Evening", desc: "Hosted the builders evening at DevCon." },
 ];
 
 export default function Community() {
