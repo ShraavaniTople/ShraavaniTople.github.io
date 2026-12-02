@@ -30,14 +30,12 @@ const education = [
   {
     degree: "M.Tech, Electronics & Telecommunication",
     school: "VJTI Mumbai",
-    period: "In progress",
-    note: "Research in robotics, trajectory planning, and control systems.",
+    period: "2026 – 2028",
   },
   {
     degree: "B.E., Electronics & Telecommunication",
     school: "University of Mumbai",
     period: "2021 – 2025",
-    note: "Graduated with honors. Embedded systems, digital design, signal processing.",
   },
 ];
 
@@ -180,12 +178,8 @@ export default function Experience() {
                 }}>{e.school}</p>
                 <p style={{
                   fontFamily: "var(--font-mono, monospace)",
-                  fontSize: 10, color: "#333344", marginBottom: 12,
+                  fontSize: 10, color: "#333344",
                 }}>{e.period}</p>
-                <p style={{
-                  fontSize: 12, color: "#555566",
-                  lineHeight: 1.65, fontFamily: "var(--font-body, sans-serif)",
-                }}>{e.note}</p>
               </motion.div>
             ))}
           </div>

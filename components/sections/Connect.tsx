@@ -40,7 +40,7 @@ export default function Connect() {
           transition={{ duration: 0.5, delay: 0.15 }}
           style={{ fontSize: 16, color: "#888899", marginBottom: 40, maxWidth: 480, lineHeight: 1.75, fontFamily: "var(--font-body, sans-serif)" }}
         >
-          Whether it is a robotics research collaboration, an embedded systems project, or a developer-relations conversation — I am interested in both. Reach out.
+          Whether it is a robotics research collaboration, an embedded systems project, or a developer-relations conversation, I am interested. Reach out.
         </motion.p>
 
         <motion.div
