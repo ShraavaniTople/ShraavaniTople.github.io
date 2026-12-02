@@ -11,7 +11,7 @@ const photoSlots = [
 
 const roles = [
   { role: "Hackathon Judge", org: "ThinkAI", desc: "Assessed student AI projects and delivered structured feedback." },
-  { role: "WTM Ambassador", org: "Google", desc: "Led AI and digital literacy workshops across India." },
+  { role: "WTM Ambassador (2023)", org: "Google", desc: "Led AI and digital literacy workshops across India." },
   { role: "Hackathon Organizer", org: "ETHMumbai", desc: "Built and ran India's large-scale Ethereum developer conference." },
   { role: "Hackathon Organizer", org: "Hack The League 3", desc: "End-to-end organization of a multi-track developer hackathon." },
   { role: "Faculty Trainer", org: "Atlas SkillTech University", desc: "Delivered AI and design thinking training for faculty staff." },

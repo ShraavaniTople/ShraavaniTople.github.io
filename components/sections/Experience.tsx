@@ -2,15 +2,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
-const chapters = [
-  { year: "2021", label: "B.E. starts", detail: "Electronics & Telecom · Mumbai" },
-  { year: "2022–23", label: "Hardware + ML", detail: "FPGA, CV, medical imaging" },
-  { year: "2024", label: "StrikeBot + Colgate", detail: "Robotics + first internship" },
-  { year: "2025", label: "Graduated + Agora AI", detail: "Full-stack engineer" },
-  { year: "2025", label: "WTM Ambassador", detail: "Google · AI workshops" },
-  { year: "2026", label: "M.Tech Research", detail: "Trajectory planning · VJTI" },
-];
-
 const jobs = [
   {
     role: "Software Engineer",
@@ -74,45 +65,6 @@ export default function Experience() {
         >
           Where I have worked and what I built.
         </motion.p>
-
-        {/* Journey arc — full timeline scan */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.55, delay: 0.14 }}
-          style={{
-            marginBottom: 56,
-            padding: "24px 28px",
-            background: "rgba(10,10,14,0.5)",
-            border: "1px solid rgba(255,255,255,0.05)",
-            borderRadius: 10,
-            overflowX: "auto",
-          }}
-        >
-          <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 9, color: "#2A3240", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 20 }}>The arc · 2021 → now</p>
-          <div style={{ display: "flex", alignItems: "flex-start", gap: 0, minWidth: "max-content" }}>
-            {chapters.map((c, i) => (
-              <motion.div key={c.year + c.label}
-                initial={{ opacity: 0, y: 10 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.4, delay: 0.22 + i * 0.08 }}
-                style={{ display: "flex", alignItems: "flex-start", gap: 0 }}
-              >
-                <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-                  <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#f97066", boxShadow: "0 0 8px rgba(249,112,102,0.5)", marginBottom: 10, flexShrink: 0 }} />
-                  <div>
-                    <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 10, fontWeight: 700, color: "#f97066", marginBottom: 3, whiteSpace: "nowrap" }}>{c.year}</p>
-                    <p style={{ fontFamily: "var(--font-body, sans-serif)", fontSize: 12, fontWeight: 700, color: "#F0EEFF", marginBottom: 2, whiteSpace: "nowrap" }}>{c.label}</p>
-                    <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 9, color: "#444455", whiteSpace: "nowrap" }}>{c.detail}</p>
-                  </div>
-                </div>
-                {i < chapters.length - 1 && (
-                  <div style={{ width: 48, height: 1, background: "linear-gradient(90deg, rgba(249,112,102,0.3), rgba(249,112,102,0.08))", marginTop: 3, flexShrink: 0 }} />
-                )}
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
 
         {/* Timeline */}
         <div style={{ position: "relative" }}>
