@@ -87,97 +87,79 @@ function ProjectCard({ p, index, inView }: { p: typeof featured[0]; index: numbe
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 20 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.55, delay: index * 0.08, ease }}
+      transition={{ duration: 0.5, delay: index * 0.07, ease }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      style={{ cursor: "default" }}
     >
-      {/* Thumbnail */}
+      {/* Card */}
       <div style={{
         position: "relative",
         width: "100%",
         paddingBottom: "100%",
         overflow: "hidden",
-        borderRadius: 6,
-        marginBottom: 16,
-        background: p.grad,
+        borderRadius: 4,
+        marginBottom: 14,
+        background: "#181818",
+        border: "1px solid rgba(255,255,255,0.05)",
+        transition: "border-color 0.2s",
+        ...(hovered && { borderColor: "rgba(255,255,255,0.1)" }),
       }}>
-        {/* Number */}
+        {/* Faint large number watermark */}
         <span style={{
-          position: "absolute", top: 16, left: 18, zIndex: 2,
-          fontFamily: "var(--font-mono, monospace)", fontSize: 10,
-          color: "rgba(255,255,255,0.35)", letterSpacing: "0.1em", fontWeight: 700,
+          position: "absolute", bottom: -8, right: 12, zIndex: 1,
+          fontFamily: "var(--font-display)", fontWeight: 700,
+          fontSize: "clamp(72px,10vw,120px)",
+          color: "rgba(255,255,255,0.03)",
+          lineHeight: 1, letterSpacing: "-0.04em",
+          userSelect: "none", pointerEvents: "none",
         }}>{p.num}</span>
 
-        {/* Hover overlay */}
-        <AnimatePresence>
-          {hovered && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              style={{
-                position: "absolute", inset: 0, zIndex: 3,
-                background: "rgba(0,0,0,0.75)",
-                display: "flex", flexDirection: "column",
-                justifyContent: "flex-end", padding: 20,
-                backdropFilter: "blur(4px)",
-              }}
-            >
-              <p style={{
-                fontSize: 12, color: "rgba(255,255,255,0.75)", lineHeight: 1.65,
-                marginBottom: 16, fontFamily: "var(--font-body, sans-serif)",
-              }}>{p.hook}</p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginBottom: 16 }}>
-                {p.tags.map(t => (
-                  <span key={t} style={{
-                    display: "inline-flex", alignItems: "center", padding: "2px 8px",
-                    borderRadius: 3, border: `1px solid ${p.accent}40`,
-                    fontSize: 9, color: `${p.accent}CC`,
-                    fontFamily: "var(--font-mono, monospace)", fontWeight: 500,
-                  }}>{t}</span>
-                ))}
-              </div>
-              <div style={{ display: "flex", gap: 14 }}>
-                {p.github && (
-                  <a href={p.github} target="_blank" rel="noopener noreferrer"
-                    style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 10, fontWeight: 700, color: "rgba(255,255,255,0.5)", textDecoration: "none", transition: "color 0.15s", fontFamily: "var(--font-mono, monospace)", letterSpacing: "0.06em" }}
-                    onMouseEnter={e => (e.currentTarget.style.color = "#fff")}
-                    onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.5)")}
-                  >
-                    <Github size={11} /> GitHub →
-                  </a>
-                )}
-                {p.live && (
-                  <a href={p.live} target="_blank" rel="noopener noreferrer"
-                    style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 10, fontWeight: 700, color: "rgba(255,255,255,0.5)", textDecoration: "none", transition: "color 0.15s", fontFamily: "var(--font-mono, monospace)", letterSpacing: "0.06em" }}
-                    onMouseEnter={e => (e.currentTarget.style.color = p.accent)}
-                    onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.5)")}
-                  >
-                    <ExternalLink size={11} /> Live →
-                  </a>
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+        {/* Default state: cat + name */}
+        <div style={{
+          position: "absolute", inset: 0, zIndex: 2,
+          display: "flex", flexDirection: "column",
+          justifyContent: "flex-end", padding: 22,
+          transition: "opacity 0.2s",
+          opacity: hovered ? 0 : 1,
+        }}>
+          <p style={{ fontFamily: "var(--font-mono)", fontSize: 9, color: "#555", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>{p.cat}</p>
+          <h3 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(18px,2.2vw,26px)", fontWeight: 700, letterSpacing: "-0.025em", color: "rgba(255,255,255,0.82)", lineHeight: 1.1, margin: 0 }}>{p.name}</h3>
+        </div>
 
-      {/* Info below card */}
-      <p style={{
-        fontFamily: "var(--font-mono, monospace)", fontSize: 9,
-        color: p.accent, letterSpacing: "0.1em", textTransform: "uppercase",
-        marginBottom: 5, fontWeight: 700,
-      }}>{p.cat}</p>
-      <h3 style={{
-        fontFamily: "var(--font-display, sans-serif)", fontSize: "clamp(16px,1.8vw,22px)",
-        fontWeight: 700, letterSpacing: "-0.02em",
-        color: hovered ? "#EDEDED" : "rgba(237,237,237,0.78)",
-        transition: "color 0.2s", margin: 0, lineHeight: 1.2,
-      }}>{p.name}</h3>
+        {/* Hover state: description + links */}
+        <div style={{
+          position: "absolute", inset: 0, zIndex: 3,
+          background: "#1f1f1f",
+          display: "flex", flexDirection: "column",
+          justifyContent: "flex-end", padding: 22,
+          transition: "opacity 0.2s",
+          opacity: hovered ? 1 : 0,
+        }}>
+          <p style={{ fontFamily: "var(--font-body)", fontSize: 12, color: "rgba(255,255,255,0.5)", lineHeight: 1.7, marginBottom: 18 }}>{p.hook}</p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+            {p.github && (
+              <a href={p.github} target="_blank" rel="noopener noreferrer"
+                style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.35)", textDecoration: "none", transition: "color 0.15s", fontFamily: "var(--font-mono)", letterSpacing: "0.04em" }}
+                onMouseEnter={e => (e.currentTarget.style.color = "#fff")}
+                onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.35)")}
+              >
+                <Github size={11} /> GitHub
+              </a>
+            )}
+            {p.live && (
+              <a href={p.live} target="_blank" rel="noopener noreferrer"
+                style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.35)", textDecoration: "none", transition: "color 0.15s", fontFamily: "var(--font-mono)", letterSpacing: "0.04em" }}
+                onMouseEnter={e => (e.currentTarget.style.color = "#f97066")}
+                onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.35)")}
+              >
+                <ExternalLink size={11} /> Live
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
     </motion.div>
   );
 }
@@ -230,52 +212,45 @@ export default function Projects() {
             <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.05)" }} />
           </motion.div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 10 }} className="small-proj-grid">
-            {smallProjects.map((p, i) => {
-              const col = catColors[p.cat] ?? "#555566";
-              return (
-                <motion.div
-                  key={p.name}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={archiveInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.4, delay: 0.04 + i * 0.03, ease }}
-                  whileHover={{ y: -4, transition: { duration: 0.18 } }}
-                  style={{ padding: "16px 14px", background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.05)", borderRadius: 10, display: "flex", flexDirection: "column", transition: "border-color 0.2s, box-shadow 0.2s", cursor: "default" }}
-                  onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.borderColor = `${col}25`; el.style.boxShadow = `0 8px 24px ${col}0A`; }}
-                  onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.borderColor = "rgba(255,255,255,0.05)"; el.style.boxShadow = "none"; }}
-                >
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 9 }}>
-                    <span style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 8, color: col, letterSpacing: "0.1em", textTransform: "uppercase", opacity: 0.75 }}>{p.cat}</span>
-                    <span style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 9, color: "#1E1E2A" }}>{String(i + 1).padStart(2, "0")}</span>
-                  </div>
-                  <p style={{ fontFamily: "var(--font-display, sans-serif)", fontSize: 13, fontWeight: 700, color: "#F0EEFF", marginBottom: 7, lineHeight: 1.2, flex: 1 }}>{p.name}</p>
-                  <p style={{ fontSize: 11, color: "#3A3A4A", lineHeight: 1.65, marginBottom: 11, fontFamily: "var(--font-body, sans-serif)" }}>{p.desc}</p>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 11 }}>
-                    {p.tags.map(t => <span key={t} className="chip" style={{ fontSize: 9 }}>{t}</span>)}
-                  </div>
-                  <div style={{ display: "flex", gap: 12 }}>
-                    {p.github && (
-                      <a href={p.github} target="_blank" rel="noopener noreferrer"
-                        style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 10, fontWeight: 600, color: "#2A2A3A", textDecoration: "none", transition: "color 0.15s", fontFamily: "var(--font-mono, monospace)" }}
-                        onMouseEnter={e => (e.currentTarget.style.color = col)}
-                        onMouseLeave={e => (e.currentTarget.style.color = "#2A2A3A")}
-                      >
-                        <Github size={11} /> GitHub
-                      </a>
-                    )}
-                    {p.live && (
-                      <a href={p.live} target="_blank" rel="noopener noreferrer"
-                        style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 10, fontWeight: 600, color: "#2A2A3A", textDecoration: "none", transition: "color 0.15s", fontFamily: "var(--font-mono, monospace)" }}
-                        onMouseEnter={e => (e.currentTarget.style.color = col)}
-                        onMouseLeave={e => (e.currentTarget.style.color = "#2A2A3A")}
-                      >
-                        <ExternalLink size={11} /> Live
-                      </a>
-                    )}
-                  </div>
-                </motion.div>
-              );
-            })}
+          <div>
+            {smallProjects.map((p, i) => (
+              <motion.div
+                key={p.name}
+                initial={{ opacity: 0 }}
+                animate={archiveInView ? { opacity: 1 } : {}}
+                transition={{ duration: 0.3, delay: 0.03 + i * 0.025 }}
+                style={{
+                  display: "grid", gridTemplateColumns: "1fr 100px 80px",
+                  alignItems: "center", gap: 24,
+                  padding: "14px 0",
+                  borderTop: "1px solid rgba(255,255,255,0.04)",
+                }}
+                className="archive-row"
+              >
+                <div>
+                  <span style={{ fontFamily: "var(--font-body)", fontSize: 14, color: "rgba(255,255,255,0.65)", fontWeight: 500 }}>{p.name}</span>
+                  <span style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "#3a3a3a", marginLeft: 12 }}>{p.desc}</span>
+                </div>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "#3a3a3a", letterSpacing: "0.08em" }}>{p.cat}</span>
+                <div style={{ display: "flex", gap: 12, justifyContent: "flex-end" }}>
+                  {p.github && (
+                    <a href={p.github} target="_blank" rel="noopener noreferrer"
+                      style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "#3a3a3a", textDecoration: "none", transition: "color 0.15s" }}
+                      onMouseEnter={e => (e.currentTarget.style.color = "#fff")}
+                      onMouseLeave={e => (e.currentTarget.style.color = "#3a3a3a")}
+                    >GitHub</a>
+                  )}
+                  {p.live && (
+                    <a href={p.live} target="_blank" rel="noopener noreferrer"
+                      style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "#3a3a3a", textDecoration: "none", transition: "color 0.15s" }}
+                      onMouseEnter={e => (e.currentTarget.style.color = "#f97066")}
+                      onMouseLeave={e => (e.currentTarget.style.color = "#3a3a3a")}
+                    >Live</a>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+            <div style={{ borderTop: "1px solid rgba(255,255,255,0.04)" }} />
           </div>
 
           <motion.div

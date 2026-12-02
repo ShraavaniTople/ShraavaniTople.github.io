@@ -84,7 +84,7 @@ export default function Experience() {
                 position: "absolute", left: -4, top: 6,
                 width: 9, height: 9, borderRadius: "50%",
                 background: "#f97066",
-                boxShadow: "0 0 10px rgba(249,112,102,0.7), 0 0 20px rgba(249,112,102,0.3)",
+                
               }} />
 
               <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: 40, alignItems: "start" }} className="work-inner">
