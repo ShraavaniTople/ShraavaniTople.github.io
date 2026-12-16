@@ -10,7 +10,6 @@ import MouseGlow from "@/components/effects/MouseGlow";
 
 export const metadata: Metadata = {
   title: "Shraavani Tople — Engineer & Developer",
-  description: "M.Tech Electronics & Telecommunication at VJTI Mumbai. Building autonomous systems, full-stack products, and open-source tools.",
   twitter: { card: "summary_large_image", creator: "@shraavani___" },
 };
 
