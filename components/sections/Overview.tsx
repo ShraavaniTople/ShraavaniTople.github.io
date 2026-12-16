@@ -13,7 +13,7 @@ export default function Overview() {
   const inView = useInView(ref, { once: true, amount: 0.1 });
 
   return (
-    <section ref={ref} style={{ padding: "0 0 0" }}>
+    <section ref={ref} style={{ padding: "0 0 clamp(40px,6vw,80px)" }}>
       <div className="container" style={{ paddingTop: 0 }}>
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -150,7 +150,10 @@ export default function Overview() {
         }
         @media(max-width:640px){
           .overview-grid{grid-template-columns:1fr!important;}
-          .overview-grid > :last-child{grid-column:span 1;}
+          .overview-grid > :last-child{grid-column:span 1!important;}
+        }
+        @media(max-width:480px){
+          .overview-grid > div { padding: 20px !important; }
         }
       `}</style>
     </section>

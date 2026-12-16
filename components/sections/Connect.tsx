@@ -16,23 +16,39 @@ export default function Connect() {
   return (
     <section id="connect" ref={ref} style={{ borderTop: "1px solid rgba(255,255,255,0.06)", padding: "100px 0 72px" }}>
       <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.55 }}
-          style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 24 }}
-        >
-          <span className="section-num">06</span>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 24 }}>
+          <motion.span
+            className="section-num"
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.5, delay: 0.3 }}
+          >06</motion.span>
           <h2 style={{
             fontFamily: "var(--font-display, sans-serif)",
             fontSize: "clamp(40px,7vw,88px)", fontWeight: 700,
             letterSpacing: "-0.04em", color: "#F0EEFF",
             lineHeight: 0.95,
           }}>
-            Let&apos;s build<br />
-            <em style={{ fontStyle: "italic", color: "#f97066" }}>something.</em>
+            <span style={{ display: "block", overflow: "hidden", paddingBottom: "0.06em" }}>
+              <motion.span
+                style={{ display: "block" }}
+                initial={{ y: "108%" }}
+                animate={inView ? { y: 0 } : {}}
+                transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+              >Let&apos;s build</motion.span>
+            </span>
+            <span style={{ display: "block", overflow: "hidden", paddingBottom: "0.06em" }}>
+              <motion.span
+                style={{ display: "block" }}
+                initial={{ y: "108%" }}
+                animate={inView ? { y: 0 } : {}}
+                transition={{ duration: 0.72, delay: 0.09, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <em style={{ fontStyle: "italic", color: "#f97066" }}>something.</em>
+              </motion.span>
+            </span>
           </h2>
-        </motion.div>
+        </div>
 
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -47,7 +63,7 @@ export default function Connect() {
           initial={{ opacity: 0, y: 10 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.25 }}
-          style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 52 }}
+          style={{ display: "flex", alignItems: "flex-start", gap: 16, flexWrap: "wrap", marginBottom: 52 }}
         >
           <a href="mailto:shraavanitople@gmail.com"
             style={{
@@ -57,6 +73,8 @@ export default function Connect() {
               fontSize: 14, fontWeight: 700,
               textDecoration: "none", transition: "opacity 0.15s",
               fontFamily: "var(--font-body, sans-serif)",
+              maxWidth: "100%", wordBreak: "break-word",
+              minHeight: 44,
             }}
             onMouseEnter={e => (e.currentTarget.style.opacity = "0.85")}
             onMouseLeave={e => (e.currentTarget.style.opacity = "1")}

@@ -1,6 +1,6 @@
 "use client";
-import { motion, useInView, AnimatePresence } from "framer-motion";
-import { useRef, useState } from "react";
+import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
 import { Github, ExternalLink } from "lucide-react";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -76,22 +76,47 @@ const smallProjects = [
   { name: "AI Output Comparator", desc: "Side-by-side comparison tool for multiple AI models.", tags: ["React", "TypeScript"], cat: "AI Tools", github: null as string | null, live: null as string | null },
 ];
 
-const catColors: Record<string, string> = {
-  "Web": "#f97066", "Mobile": "#A78BFA", "ML / CV": "#34D399",
-  "Hardware": "#F59E0B", "Creative": "#F472B6", "Community": "#FBBF24",
-  "Product": "#F97316", "AI Tools": "#818CF8",
-};
-
 function ProjectCard({ p, index, inView }: { p: typeof featured[0]; index: number; inView: boolean }) {
   const [hovered, setHovered] = useState(false);
+  const [isTouch, setIsTouch] = useState(true);
+  const [shimmerKey, setShimmerKey] = useState(0);
+
+  const rotX = useMotionValue(0);
+  const rotY = useMotionValue(0);
+  const springX = useSpring(rotX, { stiffness: 320, damping: 32 });
+  const springY = useSpring(rotY, { stiffness: 320, damping: 32 });
+
+  useEffect(() => {
+    setIsTouch(!window.matchMedia("(hover: hover)").matches);
+  }, []);
+
+  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (isTouch) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - 0.5;
+    const ny = (e.clientY - r.top) / r.height - 0.5;
+    rotX.set(-ny * 9);
+    rotY.set(nx * 9);
+  };
+
+  const onLeave = () => {
+    rotX.set(0);
+    rotY.set(0);
+  };
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: index * 0.07, ease }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onMouseEnter={() => { setHovered(true); setShimmerKey(k => k + 1); }}
+      onMouseLeave={() => { setHovered(false); onLeave(); }}
+      onMouseMove={onMove}
+      style={{
+        transformPerspective: 800,
+        rotateX: springX,
+        rotateY: springY,
+      }}
     >
       {/* Card */}
       <div style={{
@@ -106,6 +131,19 @@ function ProjectCard({ p, index, inView }: { p: typeof featured[0]; index: numbe
         transition: "border-color 0.2s",
         ...(hovered && { borderColor: "rgba(255,255,255,0.1)" }),
       }}>
+        {/* Shimmer sweep on hover enter */}
+        <motion.div
+          key={shimmerKey}
+          initial={{ x: "-110%" }}
+          animate={shimmerKey > 0 ? { x: "110%" } : {}}
+          transition={{ duration: 0.52, ease: [0.4, 0, 0.2, 1] }}
+          style={{
+            position: "absolute", inset: 0, zIndex: 10,
+            background: "linear-gradient(105deg, transparent 25%, rgba(255,255,255,0.055) 50%, transparent 75%)",
+            pointerEvents: "none",
+          }}
+        />
+
         {/* Faint large number watermark */}
         <span style={{
           position: "absolute", bottom: -8, right: 12, zIndex: 1,
@@ -116,7 +154,7 @@ function ProjectCard({ p, index, inView }: { p: typeof featured[0]; index: numbe
           userSelect: "none", pointerEvents: "none",
         }}>{p.num}</span>
 
-        {/* Default state: cat + name */}
+        {/* Default state */}
         <div style={{
           position: "absolute", inset: 0, zIndex: 2,
           display: "flex", flexDirection: "column",
@@ -128,7 +166,7 @@ function ProjectCard({ p, index, inView }: { p: typeof featured[0]; index: numbe
           <h3 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(18px,2.2vw,26px)", fontWeight: 700, letterSpacing: "-0.025em", color: "rgba(255,255,255,0.82)", lineHeight: 1.1, margin: 0 }}>{p.name}</h3>
         </div>
 
-        {/* Hover state: description + links */}
+        {/* Hover state */}
         <div style={{
           position: "absolute", inset: 0, zIndex: 3,
           background: "#1f1f1f",
@@ -174,15 +212,23 @@ export default function Projects() {
     <section className="section" id="projects" ref={ref} style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
       <div className="container">
         {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.55, ease }}
-          style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 8 }}
-        >
-          <span className="section-num">02</span>
-          <h2 className="section-heading" style={{ fontSize: "clamp(32px,5vw,64px)" }}>Selected Work</h2>
-        </motion.div>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 8 }}>
+          <motion.span
+            className="section-num"
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.5, delay: 0.22 }}
+          >02</motion.span>
+          <div style={{ overflow: "hidden" }}>
+            <motion.h2
+              className="section-heading"
+              style={{ fontSize: "clamp(32px,5vw,64px)", display: "block" }}
+              initial={{ y: "108%" }}
+              animate={inView ? { y: 0 } : {}}
+              transition={{ duration: 0.72, ease }}
+            >Selected Work</motion.h2>
+          </div>
+        </div>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -192,7 +238,7 @@ export default function Projects() {
           Hover any card to explore.
         </motion.p>
 
-        {/* Featured 3-column visual grid */}
+        {/* Featured 3-column grid */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 }} className="proj-grid">
           {featured.map((p, i) => (
             <ProjectCard key={p.name} p={p} index={i} inView={inView} />
@@ -229,20 +275,20 @@ export default function Projects() {
               >
                 <div>
                   <span style={{ fontFamily: "var(--font-body)", fontSize: 14, color: "rgba(255,255,255,0.65)", fontWeight: 500 }}>{p.name}</span>
-                  <span style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "#3a3a3a", marginLeft: 12 }}>{p.desc}</span>
+                  <span className="archive-desc" style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "#3a3a3a", marginLeft: 12 }}>{p.desc}</span>
                 </div>
-                <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "#3a3a3a", letterSpacing: "0.08em" }}>{p.cat}</span>
+                <span className="archive-cat" style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "#3a3a3a", letterSpacing: "0.08em" }}>{p.cat}</span>
                 <div style={{ display: "flex", gap: 12, justifyContent: "flex-end" }}>
                   {p.github && (
                     <a href={p.github} target="_blank" rel="noopener noreferrer"
-                      style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "#3a3a3a", textDecoration: "none", transition: "color 0.15s" }}
+                      style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "#3a3a3a", textDecoration: "none", transition: "color 0.15s", minHeight: 44, display: "flex", alignItems: "center" }}
                       onMouseEnter={e => (e.currentTarget.style.color = "#fff")}
                       onMouseLeave={e => (e.currentTarget.style.color = "#3a3a3a")}
                     >GitHub</a>
                   )}
                   {p.live && (
                     <a href={p.live} target="_blank" rel="noopener noreferrer"
-                      style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "#3a3a3a", textDecoration: "none", transition: "color 0.15s" }}
+                      style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "#3a3a3a", textDecoration: "none", transition: "color 0.15s", minHeight: 44, display: "flex", alignItems: "center" }}
                       onMouseEnter={e => (e.currentTarget.style.color = "#f97066")}
                       onMouseLeave={e => (e.currentTarget.style.color = "#3a3a3a")}
                     >Live</a>
@@ -273,11 +319,21 @@ export default function Projects() {
       <style>{`
         @media(max-width:900px){
           .proj-grid{grid-template-columns:repeat(2,1fr)!important;}
-          .small-proj-grid{grid-template-columns:repeat(2,1fr)!important;}
         }
         @media(max-width:480px){
           .proj-grid{grid-template-columns:1fr!important;}
-          .small-proj-grid{grid-template-columns:1fr!important;}
+        }
+        @media(max-width:640px){
+          .archive-row{
+            display:flex!important;
+            flex-direction:column!important;
+            gap:6px!important;
+            padding:16px 0!important;
+            align-items:flex-start!important;
+          }
+          .archive-row > div:last-child{justify-content:flex-start!important;}
+          .archive-desc{display:block!important;margin-left:0!important;margin-top:4px!important;}
+          .archive-cat{display:none!important;}
         }
       `}</style>
     </section>

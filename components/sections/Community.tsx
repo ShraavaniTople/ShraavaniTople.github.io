@@ -27,17 +27,23 @@ export default function Community() {
   return (
     <section className="section" id="community" ref={ref} style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
       <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.55 }}
-          style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 8 }}
-        >
-          <span className="section-num">05</span>
-          <h2 className="section-heading" style={{ fontSize: "clamp(32px,5vw,64px)" }}>
-            Leadership
-          </h2>
-        </motion.div>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 8 }}>
+          <motion.span
+            className="section-num"
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.5, delay: 0.22 }}
+          >05</motion.span>
+          <div style={{ overflow: "hidden" }}>
+            <motion.h2
+              className="section-heading"
+              style={{ fontSize: "clamp(32px,5vw,64px)", display: "block" }}
+              initial={{ y: "108%" }}
+              animate={inView ? { y: 0 } : {}}
+              transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+            >Leadership</motion.h2>
+          </div>
+        </div>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -115,6 +121,7 @@ export default function Community() {
         @media(max-width:480px){
           .photo-grid{grid-template-columns:1fr!important;}
           .roles-grid{grid-template-columns:1fr!important;}
+          .comm-img{height:180px!important;}
         }
       `}</style>
     </section>

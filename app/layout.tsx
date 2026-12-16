@@ -6,6 +6,7 @@ import "@fontsource/space-mono/700.css";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import ScrollProgress from "@/components/effects/ScrollProgress";
+import MouseGlow from "@/components/effects/MouseGlow";
 
 export const metadata: Metadata = {
   title: "Shraavani Tople — Engineer & Developer",
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <ScrollProgress />
+        <MouseGlow />
         <Navbar />
         <main style={{ position: "relative", zIndex: 1 }}>{children}</main>
       </body>

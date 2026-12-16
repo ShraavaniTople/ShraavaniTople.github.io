@@ -1,6 +1,12 @@
 "use client";
+import dynamic from "next/dynamic";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+
+const SkillsOrb = dynamic(() => import("@/components/effects/SkillsOrb"), {
+  ssr: false,
+  loading: () => null,
+});
 
 const groups = [
   {
@@ -30,17 +36,28 @@ export default function Skills() {
   const inView = useInView(ref, { once: true, amount: 0.1 });
 
   return (
-    <section className="section" id="skills" ref={ref} style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-      <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.55 }}
-          style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 8 }}
-        >
-          <span className="section-num">03</span>
-          <h2 className="section-heading" style={{ fontSize: "clamp(32px,5vw,64px)" }}>Skills</h2>
-        </motion.div>
+    <section className="section" id="skills" ref={ref} style={{ borderTop: "1px solid rgba(255,255,255,0.06)", position: "relative", overflow: "hidden" }}>
+      {/* Wireframe orb behind content */}
+      <SkillsOrb />
+
+      <div className="container" style={{ position: "relative", zIndex: 1 }}>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 8 }}>
+          <motion.span
+            className="section-num"
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.5, delay: 0.22 }}
+          >03</motion.span>
+          <div style={{ overflow: "hidden" }}>
+            <motion.h2
+              className="section-heading"
+              style={{ fontSize: "clamp(32px,5vw,64px)", display: "block" }}
+              initial={{ y: "108%" }}
+              animate={inView ? { y: 0 } : {}}
+              transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+            >Skills</motion.h2>
+          </div>
+        </div>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -89,9 +106,9 @@ export default function Skills() {
                 {g.items.map((item, j) => (
                   <motion.span
                     key={item}
-                    initial={{ opacity: 0 }}
-                    animate={inView ? { opacity: 1 } : {}}
-                    transition={{ duration: 0.3, delay: 0.18 + i * 0.1 + j * 0.03 }}
+                    initial={{ opacity: 0, scale: 0.82 }}
+                    animate={inView ? { opacity: 1, scale: 1 } : {}}
+                    transition={{ type: "spring", stiffness: 340, damping: 26, delay: 0.18 + i * 0.1 + j * 0.035 }}
                     style={{
                       fontFamily: "var(--font-mono, monospace)",
                       fontSize: 12, color: "#5A6478",

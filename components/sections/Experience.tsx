@@ -1,5 +1,5 @@
 "use client";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
 const jobs = [
@@ -42,19 +42,29 @@ const education = [
 export default function Experience() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.08 });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end center"] });
+  const lineScaleY = useTransform(scrollYProgress, [0, 0.55], [0, 1]);
 
   return (
     <section className="section" id="experience" ref={ref} style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
       <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.55 }}
-          style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 8 }}
-        >
-          <span className="section-num">04</span>
-          <h2 className="section-heading" style={{ fontSize: "clamp(32px,5vw,64px)" }}>Experience</h2>
-        </motion.div>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 8 }}>
+          <motion.span
+            className="section-num"
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.5, delay: 0.22 }}
+          >04</motion.span>
+          <div style={{ overflow: "hidden" }}>
+            <motion.h2
+              className="section-heading"
+              style={{ fontSize: "clamp(32px,5vw,64px)", display: "block" }}
+              initial={{ y: "108%" }}
+              animate={inView ? { y: 0 } : {}}
+              transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+            >Experience</motion.h2>
+          </div>
+        </div>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -66,11 +76,16 @@ export default function Experience() {
 
         {/* Timeline */}
         <div style={{ position: "relative" }}>
-          {/* Vertical line */}
-          <div style={{
-            position: "absolute", left: 0, top: 8, bottom: 8, width: 1,
-            background: "linear-gradient(to bottom, rgba(249,112,102,0.4), rgba(249,112,102,0.05))",
-          }} />
+          {/* Vertical line — draws in with scroll */}
+          <div style={{ position: "absolute", left: 0, top: 8, bottom: 8, width: 1, background: "rgba(249,112,102,0.07)" }} />
+          <motion.div
+            style={{
+              position: "absolute", left: 0, top: 8, bottom: 8, width: 1,
+              background: "linear-gradient(to bottom, rgba(249,112,102,0.5), rgba(249,112,102,0.05))",
+              scaleY: lineScaleY,
+              transformOrigin: "top",
+            }}
+          />
 
           {jobs.map((job, i) => (
             <motion.div key={job.co}
@@ -78,6 +93,7 @@ export default function Experience() {
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.12 + i * 0.14, ease: [0.16, 1, 0.3, 1] }}
               style={{ paddingLeft: 36, paddingBottom: 52, position: "relative" }}
+              className="exp-timeline"
             >
               {/* Timeline node */}
               <div style={{
@@ -189,6 +205,9 @@ export default function Experience() {
         @media(max-width:768px){
           .work-inner{grid-template-columns:1fr!important;gap:16px!important;}
           .edu-grid{grid-template-columns:1fr!important;}
+        }
+        @media(max-width:480px){
+          .exp-timeline { padding-left: 24px !important; }
         }
       `}</style>
     </section>

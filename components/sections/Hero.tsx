@@ -1,6 +1,12 @@
 "use client";
-import { motion } from "framer-motion";
+import dynamic from "next/dynamic";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Github, Linkedin, Mail, ArrowRight } from "lucide-react";
+
+const HeroScene = dynamic(() => import("@/components/effects/HeroScene"), {
+  ssr: false,
+  loading: () => null,
+});
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -36,6 +42,9 @@ function CharReveal({ text, startDelay = 0 }: { text: string; startDelay?: numbe
 }
 
 export default function Hero() {
+  const { scrollY } = useScroll();
+  const contentY = useTransform(scrollY, [0, 600], [0, -55]);
+
   return (
     <section style={{
       minHeight: "100vh",
@@ -45,47 +54,29 @@ export default function Hero() {
       position: "relative",
       overflow: "hidden",
     }}>
-      <div style={{
+      {/* 3D Background */}
+      <HeroScene />
+
+      <motion.div style={{
         display: "flex",
         flexDirection: "column",
         justifyContent: "flex-end",
-        padding: "120px clamp(24px, 5vw, 72px) 56px",
+        padding: "clamp(80px,12vh,120px) clamp(20px,5vw,72px) 56px",
         maxWidth: 1296,
         margin: "0 auto",
         width: "100%",
+        position: "relative",
+        zIndex: 1,
+        y: contentY,
       }}>
-
-        {/* Meta */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.08 }}
-          style={{ display: "flex", alignItems: "center", gap: 0, marginBottom: 20, flexWrap: "wrap" }}
-        >
-          {["Mumbai, India", "M.Tech VJTI"].map((item, i) => (
-            <span key={item} style={{ display: "flex", alignItems: "center", gap: 14 }}>
-              {i > 0 && <span style={{ display: "inline-block", width: 1, height: 10, background: "rgba(255,255,255,0.1)", margin: "0 14px" }} />}
-              <span style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 10, color: "#444", letterSpacing: "0.14em", textTransform: "uppercase" }}>{item}</span>
-            </span>
-          ))}
-          <span style={{ display: "inline-block", width: 1, height: 10, background: "rgba(255,255,255,0.1)", margin: "0 14px" }} />
-          <span style={{ display: "flex", alignItems: "center", gap: 7 }}>
-            <motion.span
-              animate={{ opacity: [1, 0.3, 1] }}
-              transition={{ duration: 2.2, repeat: Infinity }}
-              style={{ width: 5, height: 5, borderRadius: "50%", background: "#22C55E", display: "block" }}
-            />
-            <span style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 10, color: "rgba(34,197,94,0.5)", letterSpacing: "0.1em", textTransform: "uppercase" }}>Open to work</span>
-          </span>
-        </motion.div>
 
         {/* Name */}
         <div style={{ marginBottom: 24 }}>
           <h1 style={{ margin: 0 }}>
-            <div style={{ fontFamily: "var(--font-display, sans-serif)", fontSize: "clamp(64px, 10vw, 160px)", fontWeight: 700, lineHeight: 0.88, letterSpacing: "-0.04em", color: "#ffffff" }}>
+            <div style={{ fontFamily: "var(--font-display, sans-serif)", fontSize: "clamp(48px, 11vw, 160px)", fontWeight: 700, lineHeight: 0.88, letterSpacing: "-0.04em", color: "#ffffff" }}>
               <CharReveal text="Shraavani" startDelay={0.14} />
             </div>
-            <div style={{ fontFamily: "var(--font-display, sans-serif)", fontSize: "clamp(64px, 10vw, 160px)", fontWeight: 700, lineHeight: 0.88, letterSpacing: "-0.04em", color: "#ffffff" }}>
+            <div style={{ fontFamily: "var(--font-display, sans-serif)", fontSize: "clamp(48px, 11vw, 160px)", fontWeight: 700, lineHeight: 0.88, letterSpacing: "-0.04em", color: "#ffffff" }}>
               <CharReveal text="Tople" startDelay={0.44} />
               <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.72, duration: 0.3 }} style={{ color: "#f97066", display: "inline-block" }}>.</motion.span>
             </div>
@@ -120,7 +111,7 @@ export default function Hero() {
                 background: "#ffffff", color: "#111111",
                 borderRadius: 999, padding: "12px 24px",
                 fontSize: 13, fontWeight: 600, textDecoration: "none",
-                transition: "opacity 0.15s",
+                transition: "opacity 0.15s", minHeight: 44,
               }}
               onMouseEnter={e => (e.currentTarget.style.opacity = "0.85")}
               onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
@@ -135,7 +126,7 @@ export default function Hero() {
                 borderRadius: 999, padding: "12px 24px",
                 fontSize: 13, fontWeight: 500, textDecoration: "none",
                 color: "rgba(255,255,255,0.5)",
-                transition: "border-color 0.15s, color 0.15s",
+                transition: "border-color 0.15s, color 0.15s", minHeight: 44,
               }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(249,112,102,0.5)"; e.currentTarget.style.color = "#f97066"; }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.14)"; e.currentTarget.style.color = "rgba(255,255,255,0.5)"; }}
@@ -150,13 +141,13 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 1.05 }}
-          style={{ display: "flex", gap: 22, marginTop: 28 }}
+          style={{ display: "flex", gap: 22, marginTop: 28, flexWrap: "wrap" }}
         >
           {socials.map(({ icon: Icon, href, label }) => (
             <a key={label} href={href}
               target={href.startsWith("mailto") ? undefined : "_blank"}
               rel="noopener noreferrer"
-              style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 500, color: "rgba(255,255,255,0.18)", textDecoration: "none", transition: "color 0.15s", fontFamily: "var(--font-body, sans-serif)" }}
+              style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 500, color: "rgba(255,255,255,0.18)", textDecoration: "none", transition: "color 0.15s", fontFamily: "var(--font-body, sans-serif)", minHeight: 44 }}
               onMouseEnter={e => (e.currentTarget.style.color = "#f97066")}
               onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.18)")}
             >
@@ -164,7 +155,7 @@ export default function Hero() {
             </a>
           ))}
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Marquee */}
       <motion.div
@@ -176,6 +167,8 @@ export default function Hero() {
           padding: "12px 0",
           overflow: "hidden",
           background: "#111111",
+          position: "relative",
+          zIndex: 1,
         }}
       >
         <motion.div
